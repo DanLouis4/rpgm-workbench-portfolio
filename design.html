@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RPGM Workbench architecture, database design, workflows and UML.">
+    <title>Technical Design | RPGM Workbench</title>
+    <link rel="icon" href="images/branding/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom-portfolio.css">
+    <link rel="stylesheet" href="css/custom-showcase.css">
+    <script src="js/custom-showcase.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="portfolio-container navigation" aria-label="Main navigation">
+            <a class="brand" href="index.html#home">
+                <img src="images/branding/favicon.png" alt="" width="36" height="36">
+                <span>RPGM <strong>Workbench</strong></span>
+            </a>
+            <div class="showcase-header-links">
+                <a href="index.html#architecture">Portfolio</a>
+                <a class="portfolio-button secondary-button" href="https://ttrpg-manager-5d16f6f2d963.herokuapp.com/" target="_blank" rel="noopener noreferrer">Live application</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" class="portfolio-container showcase-main">
+        <div class="showcase-intro">
+            <h1>Technical Design</h1>
+            <p>I developed these diagrams during the capstone to establish the architecture, data relationships and application workflows. The original design models document the planning approach; the updated schema view and implementation note show how the design evolved. Select any diagram to inspect it at full resolution.</p>
+            <nav class="showcase-jump" aria-label="Design sections">
+                <a href="#architecture-diagrams">Architecture and user roles</a>
+                <a href="#data-design">Data design</a>
+                <a href="#workflow-uml">Workflows and UML</a>
+            </nav>
+        </div>
+        <section id="architecture-diagrams" class="showcase-group" aria-labelledby="architecture-diagrams-heading">
+            <h2 id="architecture-diagrams-heading">Architecture and user roles</h2>
+            <div class="showcase-grid">
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/user-role-workflow.jpg" data-showcase-image data-title="User roles and content relationships" data-caption="Design-phase overview of how Game Designers, Game Masters, Players and Administrators interact with the primary content modules." data-width="1700" data-height="1475">
+                        <img src="images/diagrams/thumbnails/user-role-workflow.webp" alt="User roles and content relationships" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>User roles and content relationships</h3>
+                        <p>Design-phase overview of how Game Designers, Game Masters, Players and Administrators interact with the primary content modules.</p>
+                    </figcaption>
+                </figure>
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/logical-architecture.jpg" data-showcase-image data-title="Logical solution architecture" data-caption="Design-phase separation of user interaction, request processing, business logic, security and relational persistence." data-width="1775" data-height="1050">
+                        <img src="images/diagrams/thumbnails/logical-architecture.webp" alt="Logical solution architecture" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>Logical solution architecture</h3>
+                        <p>Design-phase separation of user interaction, request processing, business logic, security and relational persistence.</p>
+                    </figcaption>
+                </figure>
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/physical-architecture.jpg" data-showcase-image data-title="Physical deployment architecture" data-caption="Original deployment plan for browser access, Heroku, JawsDB MariaDB and GitHub. The released application also uses Cloudinary for uploaded images." data-width="1903" data-height="1400">
+                        <img src="images/diagrams/thumbnails/physical-architecture.webp" alt="Physical deployment architecture" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>Physical deployment architecture</h3>
+                        <p>Original deployment plan for browser access, Heroku, JawsDB MariaDB and GitHub. The released application also uses Cloudinary for uploaded images.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="data-design" class="showcase-group" aria-labelledby="data-design-heading">
+            <h2 id="data-design-heading">Data design</h2>
+            <div class="showcase-grid" style="grid-template-columns: minmax(0, 800px)">
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/database-erd.png" data-showcase-image data-title="Database entity-relationship diagram" data-caption="Updated schema view from December 14, 2026. The diagram omits the Character–Campaign membership table; see the implementation note below." data-width="8000" data-height="4079">
+                        <img src="images/diagrams/thumbnails/database-erd.webp" alt="Database entity-relationship diagram" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>Database entity-relationship diagram</h3>
+                        <p>Updated schema view from December 14, 2026. The diagram omits the Character–Campaign membership table; see the implementation note below.</p>
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="architecture-panel mt-3">
+                <h3>Implementation note: Character–Campaign membership</h3>
+                <p>The released application also contains <code>character_campaigns</code>, represented by the <code>CharacterCampaign</code> entity. Its composite key links a character and campaign; the record tracks the requesting user, membership status and request/review timestamps. Service-level validation checks eligibility and compatibility. A database-generated key enforces at most one active membership per character. The ERD above does not depict this table.</p>
+            </div>
+        </section>
+        <section id="workflow-uml" class="showcase-group" aria-labelledby="workflow-uml-heading">
+            <h2 id="workflow-uml-heading">Workflows and UML</h2>
+            <div class="showcase-grid">
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/game-system-workflow.jpg" data-showcase-image data-title="Game System management workflow" data-caption="Design-phase flow for browsing, creating and configuring systems, including terminology, option groups, option values and statistics." data-width="2642" data-height="2992">
+                        <img src="images/diagrams/thumbnails/game-system-workflow.webp" alt="Game System management workflow" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>Game System management workflow</h3>
+                        <p>Design-phase flow for browsing, creating and configuring systems, including terminology, option groups, option values and statistics.</p>
+                    </figcaption>
+                </figure>
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/domain-class-diagram.jpg" data-showcase-image data-title="UML domain class diagram" data-caption="Original domain model illustrating the relationships among users and configurable Game Systems, Campaigns and Characters." data-width="2640" data-height="3063">
+                        <img src="images/diagrams/thumbnails/domain-class-diagram.webp" alt="UML domain class diagram" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>UML domain class diagram</h3>
+                        <p>Original domain model illustrating the relationships among users and configurable Game Systems, Campaigns and Characters.</p>
+                    </figcaption>
+                </figure>
+                <figure class="showcase-card">
+                    <a class="showcase-preview" href="images/diagrams/character-creation-sequence.jpg" data-showcase-image data-title="Character creation sequence" data-caption="Design-phase sequence illustrating validation, service-layer coordination, persistence and the response to a character creation request." data-width="2641" data-height="1405">
+                        <img src="images/diagrams/thumbnails/character-creation-sequence.webp" alt="Character creation sequence" width="800" height="450" loading="lazy" decoding="async">
+                        <span class="preview-action" aria-hidden="true">Expand diagram</span>
+                    </a>
+                    <figcaption>
+                        <h3>Character creation sequence</h3>
+                        <p>Design-phase sequence illustrating validation, service-layer coordination, persistence and the response to a character creation request.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="portfolio-container footer-layout">
+            <span>Designed and developed by Daniel Louis · 2026</span>
+            <a href="index.html#home">Return to portfolio</a>
+        </div>
+    </footer>
+    <dialog id="screenshot-viewer" class="screenshot-viewer" aria-labelledby="viewer-title">
+        <div class="viewer-toolbar">
+            <div class="viewer-heading">
+                <h2 id="viewer-title"></h2>
+                <p id="viewer-caption"></p>
+            </div>
+            <button class="viewer-button viewer-close" type="button" id="viewer-close" aria-label="Close diagram">Close ×</button>
+            <div class="viewer-actions">
+                <button class="viewer-button" type="button" id="viewer-prev">← Previous</button>
+                <span id="viewer-position" aria-live="polite"></span>
+                <button class="viewer-button" type="button" id="viewer-next">Next →</button>
+                <button class="viewer-button" type="button" id="viewer-zoom" aria-pressed="false">Actual size</button>
+                <a class="viewer-button" id="viewer-original" target="_blank" rel="noopener noreferrer">Open full diagram ↗</a>
+            </div>
+        </div>
+        <div class="viewer-scroll" tabindex="0" aria-label="Scrollable diagram">
+            <img id="viewer-image" alt="">
+        </div>
+    </dialog>
+</body>
+</html>

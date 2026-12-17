@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administrator guide for account privileges, content inspection and moderation in RPGM Workbench v1.5.0.">
+    <title>Administrator Guide | RPGM Workbench</title>
+    <link rel="icon" href="images/branding/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom-portfolio.css">
+    <link rel="stylesheet" href="css/custom-showcase.css">
+    <link rel="stylesheet" href="css/custom-guide.css">
+    <script src="js/custom-showcase.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="portfolio-container navigation" aria-label="Main navigation">
+            <a class="brand" href="index.html#home">
+                <img src="images/branding/favicon.png" alt="" width="36" height="36">
+                <span>RPGM <strong>Workbench</strong></span>
+            </a>
+            <div class="showcase-header-links">
+                <a href="index.html#documentation">Portfolio</a>
+                <a class="portfolio-button secondary-button" href="https://ttrpg-manager-5d16f6f2d963.herokuapp.com/" target="_blank" rel="noopener noreferrer">Live application</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" class="portfolio-container showcase-main">
+<div class="showcase-intro" id="guide-contents">
+    <p class="section-label">RPGM Workbench · Version 1.5.0</p>
+    <h1>Administrator Guide</h1>
+    <p>Manage ordinary account privileges, inspect records and review moderation cases. This guide describes the administrator-only controls of the released application. Select a screenshot to inspect it at full resolution.</p>
+    <nav class="showcase-jump" aria-label="Administrator guide contents">
+<a href="#access">Administrator access</a>
+<a href="#users">User management</a>
+<a href="#content">Content oversight</a>
+<a href="#reports">Moderation cases</a>
+<a href="#decisions">Flag and clear decisions</a>
+<a href="#safeguards">Safeguards and troubleshooting</a>
+</nav>
+</div>
+<section id="access" class="showcase-group guide-section" aria-labelledby="access-heading">
+<h2 id="access-heading">Administrator access</h2><p class="guide-lead">Use an authorized, enabled Administrator account. Ordinary registration and Account Settings do not grant Administrator privileges.</p>
+<div class="guide-topic"><div class="guide-instructions"><h3>Open Admin Controls</h3><ol>
+<li>Open the <strong>Live application</strong> link above and select <strong>Sign In</strong>.</li>
+<li>Sign in with your authorized Administrator account.</li>
+<li>Open the username menu in the navigation bar and select <strong>Admin Controls</strong>. The Reports tab opens by default.</li>
+<li>When finished, sign out. Never publish or share administrator credentials.</li>
+</ol><div class="guide-note"><h4>Scope of this guide</h4><p>Admin Controls is intended for account privileges and content moderation. Administrators manage their own ordinary content using the workflows in the <a href="user-guide.html">User Guide</a>. Administrative inspection does not grant ownership of another user’s records.</p></div></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Navigate the administrative tabs</h3><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Tab</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">Users</th><td>Search accounts and manage their permitted functional role and account status.</td></tr>
+<tr><th scope="row">Content</th><td>Locate Game Systems, Campaigns and Characters, including private, flagged and soft-deleted records.</td></tr>
+<tr><th scope="row">Reports</th><td>Review submitted and administrator-initiated moderation cases.</td></tr>
+<tr><th scope="row">Flagged</th><td>Find records that currently have a moderation flag and inspect their content.</td></tr>
+</tbody></table></div></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+<section id="users" class="showcase-group guide-section" aria-labelledby="users-heading">
+<h2 id="users-heading">User management</h2><p class="guide-lead">The administration interface controls the maximum functional role a user may select and whether the account is enabled.</p>
+<div class="guide-topic guide-layout"><div class="guide-instructions"><h3>Review and change privileges</h3><ol>
+<li>Select <strong>Users</strong>. Search by username and select <strong>Search</strong>, or <strong>Clear</strong> to show all accounts.</li>
+<li>Identify the correct user by username. The first column displays the currently selected role; the checkboxes show the permitted privilege ceiling.</li>
+<li>Adjust the <strong>GD</strong> (Game Designer) and <strong>GM</strong> (Game Master) checkboxes using the role hierarchy below. The Player privilege is always checked and cannot be unchecked.</li>
+<li>Verify the <strong>Account Status</strong> and select <strong>Save</strong> on that user’s row. Confirm the account update and review the selected role and privilege checkboxes.</li>
+</ol></div><div class="guide-figures"><figure class="showcase-card">
+ <a class="showcase-preview" href="images/screenshots/admin-users.webp" data-showcase-image data-title="User privileges" data-caption="User Privileges displays the selected role, cumulative privilege ceiling and enabled or suspended account status." data-width="2048" data-height="1179">
+ <img src="images/screenshots/thumbnails/admin-users.webp" alt="User privileges" width="800" height="450" loading="lazy" decoding="async">
+ <span class="preview-action" aria-hidden="true">Expand screenshot</span></a>
+ <figcaption><h3>User privileges</h3><p>User Privileges displays the selected role, cumulative privilege ceiling and enabled or suspended account status.</p></figcaption></figure></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Understand the privilege ceiling</h3><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Maximum permitted role</th><th scope="col">Selected checkboxes and permitted roles</th></tr></thead><tbody>
+<tr><th scope="row">Player</th><td>Player only. May manage their own Characters.</td></tr>
+<tr><th scope="row">Game Master</th><td>GM and Player. May select Game Master or Player, and manage their own Campaigns and Characters when acting as Game Master.</td></tr>
+<tr><th scope="row">Game Designer</th><td>GD, GM and Player. May select any ordinary role; as Game Designer, may manage their own Game Systems, Campaigns and Characters.</td></tr>
+<tr><th scope="row">Administrator</th><td>Protected account; cannot be edited through these controls or assigned as an ordinary privilege ceiling.</td></tr>
+</tbody></table></div><p>Enabling GD also enables GM. Unchecking GM also removes GD. Lowering a ceiling below the user's selected role moves the selected role down to the new ceiling. Raising the ceiling permits the user to select a higher role later; it does not automatically promote their selected role. Ownership of existing content is not transferred.</p></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Suspend or reinstate an account</h3><ol>
+<li>Locate the account on the Users tab.</li>
+<li>Keep the intended role ceiling, then choose <strong>Suspended</strong> under Account Status and select <strong>Save</strong>. The account is disabled, not deleted.</li>
+<li>To reinstate the account, return to the same row, choose <strong>Enabled</strong> and save. Review the existing role ceiling before confirming.</li>
+</ol><div class="guide-note"><h4>Protected administrator</h4><p>Administrator accounts are not editable through User Privileges. The system also rejects administrative account changes directed at the currently acting administrator. Do not use the live demonstration to suspend real users.</p></div></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+<section id="content" class="showcase-group guide-section" aria-labelledby="content-heading">
+<h2 id="content-heading">Content oversight</h2><p class="guide-lead">Administrative inspection is read-only and independent of ordinary public visibility restrictions. Use it only to perform authorized oversight.</p>
+<div class="guide-topic guide-layout"><div class="guide-instructions"><h3>Locate a record</h3><ol>
+<li>Select the <strong>Content</strong> tab. Choose <strong>Game Systems</strong>, <strong>Campaigns</strong> or <strong>Characters</strong>.</li>
+<li>Enter a content name or owner username in the Search field. For Game Systems and Campaigns, choose <strong>A-Z</strong>, <strong>Z-A</strong>, <strong>Newest First</strong> or <strong>Oldest First</strong> from Sort By. For Characters, select a visibility filter if needed.</li>
+<li>Select <strong>Search</strong>. Review the cards for the record name, owner, record type and visibility. Flagged or Trash Bin records are identified in their state labels.</li>
+<li>Select <strong>View</strong> on the intended record to open its administrative inspection.</li>
+</ol></div><div class="guide-figures"><figure class="showcase-card">
+ <a class="showcase-preview" href="images/screenshots/admin-content.webp" data-showcase-image data-title="Administrative content management" data-caption="The Content tab permits authorized oversight of public and private records across the three modules." data-width="2048" data-height="1462">
+ <img src="images/screenshots/thumbnails/admin-content.webp" alt="Administrative content management" width="800" height="450" loading="lazy" decoding="async">
+ <span class="preview-action" aria-hidden="true">Expand screenshot</span></a>
+ <figcaption><h3>Administrative content management</h3><p>The Content tab permits authorized oversight of public and private records across the three modules.</p></figcaption></figure></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Inspect without changing the record</h3><ol>
+<li>Review the <strong>Content Inspection</strong> heading, record identity, owner, visibility, moderation status and Trash Bin status when shown.</li>
+<li>Read the available information: system descriptions, terminology, options and statistics; campaign descriptions and sections (including private sections); or character profiles, options and statistics, depending on the record type.</li>
+<li>If no action is required, use <strong>Back to Admin Controls</strong>. If the content warrants moderation review, follow the next section.</li>
+</ol><div class="guide-note"><h4>Privacy and accountability</h4><p>The inspection notice states that access is logged. Do not disclose private campaign notes, personal content or account information. Inspection is not an editing, deletion or ownership-transfer tool.</p></div></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+<section id="reports" class="showcase-group guide-section" aria-labelledby="reports-heading">
+<h2 id="reports-heading">Moderation cases</h2><p class="guide-lead">A moderation case documents a concern about a specific Game System, Campaign or Character. User reports and administrator-initiated cases share the same review queue.</p>
+<div class="guide-topic guide-layout"><div class="guide-instructions"><h3>Initiate a case from Content Inspection</h3><ol>
+<li>Inspect the record and verify that it is the correct content and owner.</li>
+<li>In <strong>Initiate Moderation Case</strong>, choose a Reason from the list. Available reasons include inappropriate content, illegal content, copyright or IP violation, harassment or abusive content, hateful or discriminatory content, spam or advertising, fraudulent content and Other.</li>
+<li>Enter a concise explanation in <strong>Comment</strong>. A comment is required when the reason is Other; the field accepts up to 4,000 characters. Record relevant facts without unnecessary private information.</li>
+<li>Select <strong>Create Case</strong>. A successful submission opens Reports, where the new case is listed. Creating a case does not itself flag the record.</li>
+</ol></div><div class="guide-figures"><figure class="showcase-card">
+ <a class="showcase-preview" href="images/screenshots/admin-moderation.webp" data-showcase-image data-title="Content inspection and moderation" data-caption="Read-only inspection displays the record and the form for initiating a moderation case." data-width="2048" data-height="2041">
+ <img src="images/screenshots/thumbnails/admin-moderation.webp" alt="Content inspection and moderation" width="800" height="450" loading="lazy" decoding="async">
+ <span class="preview-action" aria-hidden="true">Expand screenshot</span></a>
+ <figcaption><h3>Content inspection and moderation</h3><p>Read-only inspection displays the record and the form for initiating a moderation case.</p></figcaption></figure></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Review submitted cases</h3><ol>
+<li>Select <strong>Reports</strong> from Admin Controls, or <strong>Open Reports</strong> from Content Inspection.</li>
+<li>Search by content name, or use <strong>Content Type</strong> and <strong>Status</strong> to narrow the results. Select <strong>Search</strong>.</li>
+<li>Read the case number, content name, status, submission source, owner ID, submitter, date, reason and comment. Review the previous reviewer’s information if present.</li>
+<li>Use the appropriate <strong>Inspect Game System</strong>, <strong>Inspect Campaign</strong> or <strong>Inspect Character</strong> link to examine the associated record. Return to Reports when ready to decide.</li>
+<li>For a case that is Not Yet Reviewed, choose <strong>Begin Review</strong> if an investigation is needed. A reviewer comment is optional at this stage, but document useful findings.</li>
+</ol></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+<section id="decisions" class="showcase-group guide-section" aria-labelledby="decisions-heading">
+<h2 id="decisions-heading">Flag and clear decisions</h2><p class="guide-lead">Review the evidence and applicable content standards before making a moderation decision. A reviewer comment is required for Flag or Clear and can contain up to 4,000 characters.</p>
+<div class="guide-topic"><div class="guide-instructions"><h3>Understand case status</h3><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row">Not Yet Reviewed</th><td>New case awaiting administrative review. Begin Review is available only in this state.</td></tr>
+<tr><th scope="row">Under Review</th><td>An administrator has started review; no final decision has been recorded.</td></tr>
+<tr><th scope="row">Flagged</th><td>The case is upheld and the associated existing content is flagged.</td></tr>
+<tr><th scope="row">Cleared</th><td>The case is resolved without an upheld flag, or a previously upheld case has been cleared.</td></tr>
+</tbody></table></div><p>Begin Review is optional; an administrator may flag or clear a newly submitted case directly when there is sufficient information.</p></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Flag a record</h3><ol>
+<li>Find the relevant case in <strong>Reports</strong> and inspect its content before making the decision.</li>
+<li>Enter a factual explanation in <strong>Reviewer comment</strong>.</li>
+<li>Select <strong>Flag</strong> and confirm that the moderation decision was saved. The case changes to Flagged, and the associated record receives a moderation flag.</li>
+<li>Open the <strong>Flagged</strong> tab. Use the search, Content Type or Visibility filters to locate the record. Select View to verify its moderation status.</li>
+</ol><div class="guide-note"><h4>Effect of a flag</h4><p>A flagged record is restricted from ordinary public access. Flagging a Game System may also affect public access to its dependent campaigns and characters, and the ability to use the system for new records. Flagging does not delete the content, change ownership or move it to the Trash Bin.</p></div></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Clear a case and verify the record</h3><ol>
+<li>Return to <strong>Reports</strong> and locate the case that should be resolved.</li>
+<li>Enter the reason for clearing the case under <strong>Reviewer comment</strong> and select <strong>Clear</strong>.</li>
+<li>Confirm the case status is Cleared. If the case had been flagged, the record’s moderation flag is recalculated from all remaining upheld cases.</li>
+<li>Check the Flagged tab or inspect the record again. When no upheld Flagged cases remain, the moderation flag is removed. Ordinary privacy, activity and Trash Bin restrictions still apply.</li>
+</ol><div class="guide-note"><h4>Multiple cases and deleted content</h4><p>Clearing one case does not remove a flag upheld by another case. Review the other cases rather than clearing them automatically. If the target record was permanently purged, the case remains available for review, but the record cannot be flagged; clear the case with an explanation when appropriate.</p></div></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+<section id="safeguards" class="showcase-group guide-section" aria-labelledby="safeguards-heading">
+<h2 id="safeguards-heading">Safeguards and troubleshooting</h2><p class="guide-lead">Use the minimum intervention necessary to resolve an issue. Do not perform administrative changes just to test the live production demonstration.</p>
+<div class="guide-topic"><div class="guide-instructions"><h3>Administrative safeguards</h3><ul><li><strong>Authorization:</strong> Administrative routes and service operations require an enabled Administrator account.</li><li><strong>Protected privileges:</strong> The administrator role is not assigned through the ordinary privilege controls.</li><li><strong>Independent ownership:</strong> Moderation is separate from content ownership, editing and permanent deletion.</li><li><strong>Accountability:</strong> Administrative inspections, privilege updates and moderation reviews are logged. Case records retain submission details, reviewer information and reviewer comments.</li><li><strong>Privacy:</strong> Keep inspection details and credentials confidential. Use test accounts and disposable test content when demonstrating changes.</li></ul></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Resolve common issues</h3><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">Situation</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row">Admin Controls is missing</th><td>Confirm that you are signed in with an enabled Administrator account. Ordinary role selection cannot grant administrative access.</td></tr>
+<tr><th scope="row">Privilege checkboxes change together</th><td>This is the cumulative role hierarchy. GD requires GM; GM requires Player.</td></tr>
+<tr><th scope="row">An account cannot sign in</th><td>Check Account Status on the Users tab and verify whether the account is suspended. Re-enable only when appropriate.</td></tr>
+<tr><th scope="row">No matching records or cases</th><td>Clear search filters, check the correct tab, content category and case status, and use a shorter search term.</td></tr>
+<tr><th scope="row">Case submission or decision rejected</th><td>Select a valid reason, supply a comment when required, and stay within the 4,000-character limit. Begin Review is available only for a new case.</td></tr>
+<tr><th scope="row">Content is still flagged after clearing</th><td>Check for other Flagged cases associated with the same content.</td></tr>
+<tr><th scope="row">Record not visible after flag removal</th><td>Check ordinary visibility, active status, associated Game System availability and whether the record is in the Trash Bin.</td></tr>
+<tr><th scope="row">Content permanently deleted</th><td>A purged record cannot be inspected, flagged or recovered through the moderation interface. The case can still be cleared with an explanation.</td></tr>
+</tbody></table></div></div></div>
+<div class="guide-topic"><div class="guide-instructions"><h3>Application availability and support</h3><p>The live deployment is hosted on Heroku. For a service outage or storage failure, an authorized deployment maintainer should check application logs, deployment health, the database connection and image-storage availability. Application logs and hosting access are separate from the in-application Admin Controls. Back up the database before undertaking maintenance; do not expose connection strings, passwords or administrative credentials.</p><p>For ordinary content workflows, refer to the <a href="user-guide.html">User Guide</a>. For architecture and recorded test results, refer to <a href="design.html">Technical Design</a> and <a href="documentation.html#verification">Project Documentation</a>. The administrative screenshots are also available in the <a href="showcase.html">Application Showcase</a>.</p></div></div>
+<a class="guide-back" href="#guide-contents">Back to guide contents ↑</a>
+</section>
+    </main>
+    <footer class="site-footer">
+        <div class="portfolio-container footer-layout">
+            <span>Designed and developed by Daniel Louis · 2026</span>
+            <a href="index.html#home">Return to portfolio</a>
+        </div>
+    </footer>
+    <dialog id="screenshot-viewer" class="screenshot-viewer" aria-labelledby="viewer-title">
+        <div class="viewer-toolbar">
+            <div class="viewer-heading">
+                <h2 id="viewer-title"></h2>
+                <p id="viewer-caption"></p>
+            </div>
+            <button class="viewer-button viewer-close" type="button" id="viewer-close" aria-label="Close screenshot">Close ×</button>
+            <div class="viewer-actions">
+                <button class="viewer-button" type="button" id="viewer-prev">← Previous</button>
+                <span id="viewer-position" aria-live="polite"></span>
+                <button class="viewer-button" type="button" id="viewer-next">Next →</button>
+                <button class="viewer-button" type="button" id="viewer-zoom" aria-pressed="false">Actual size</button>
+                <a class="viewer-button" id="viewer-original" target="_blank" rel="noopener noreferrer">Open full image ↗</a>
+            </div>
+        </div>
+        <div class="viewer-scroll" tabindex="0" aria-label="Scrollable screenshot">
+            <img id="viewer-image" alt="">
+        </div>
+    </dialog>
+</body>
+</html>

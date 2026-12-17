@@ -1,0 +1,43 @@
+/* RPGM Workbench user guide — extends the portfolio and showcase styles. */
+.guide-section { scroll-margin-top: 90px; }
+#guide-contents { scroll-margin-top: 90px; }
+.guide-lead { max-width: 80ch; margin-bottom: 1.75rem; }
+.guide-topic { margin-bottom: 2rem; padding: 1.5rem; border: 1px solid var(--portfolio-border); border-radius: 8px; background: var(--portfolio-surface); }
+.guide-topic h3 { color: var(--portfolio-text); font-size: 1.25rem; margin: 0 0 .9rem; }
+.guide-instructions { min-width: 0; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+.guide-instructions ol, .guide-instructions ul { margin: 0 0 1rem; padding-left: 1.4rem; color: var(--portfolio-muted); }
+.guide-instructions li { margin: 0 0 .75rem; padding-left: .2rem; }
+.guide-instructions li:last-child { margin-bottom: 0; }
+.guide-instructions strong { color: var(--portfolio-text); }
+.guide-instructions > :last-child { margin-bottom: 0; }
+.guide-figures { display: grid; gap: 1rem; min-width: 0; }
+.guide-figures .showcase-card h3 { font-size: 1rem; margin-bottom: .35rem; }
+.guide-figures .showcase-card figcaption { padding: .9rem 1rem; }
+.guide-note { background: var(--portfolio-panel); border-left: 3px solid var(--portfolio-gold-dark); padding: 1rem 1.1rem; margin-top: 1rem; }
+.guide-note h4 { font-size: 1rem; color: var(--portfolio-gold); margin-bottom: .6rem; }
+.guide-note > :last-child { margin-bottom: 0; }
+.guide-note code, .guide-instructions code { color: var(--portfolio-gold); overflow-wrap: anywhere; }
+.guide-back { display: inline-block; font-size: .9rem; }
+.guide-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.guide-table { width: 100%; border-collapse: collapse; color: var(--portfolio-muted); }
+.guide-table th, .guide-table td { padding: .9rem; text-align: left; vertical-align: top; border: 1px solid var(--portfolio-border); }
+.guide-table thead th { background: var(--portfolio-panel); color: var(--portfolio-gold); }
+.guide-table tbody th { color: var(--portfolio-text); font-weight: 600; width: 29%; }
+@media (max-width: 800px) {
+    .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .guide-topic { padding: 1rem; }
+    .guide-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .guide-table th, .guide-table td { padding: .65rem; }
+}
+@media print {
+    .site-header, .site-footer, .guide-back, .showcase-jump, .preview-action, .screenshot-viewer, .skip-link { display: none !important; }
+    body, .guide-topic, .showcase-card, .guide-note { background: white !important; color: black !important; }
+    .guide-topic h3, .guide-note h4, .guide-instructions strong, .guide-instructions li, p, a, .guide-table th, .guide-table td, .guide-instructions code { color: black !important; }
+    .portfolio-container { width: 100%; }
+    .guide-layout { display: block; }
+    .guide-topic { break-inside: auto; }
+    .guide-figures { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1rem; }
+    .showcase-card, .guide-note { break-inside: avoid; }
+    .guide-table thead th { background: #ddd; }
+}

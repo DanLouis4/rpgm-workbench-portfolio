@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RPGM Workbench project planning, requirements, data design and testing evidence.">
+    <title>Project Documentation | RPGM Workbench</title>
+    <link rel="icon" href="images/branding/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom-portfolio.css">
+    <link rel="stylesheet" href="css/custom-showcase.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="portfolio-container navigation" aria-label="Main navigation">
+            <a class="brand" href="index.html#home">
+                <img src="images/branding/favicon.png" alt="" width="36" height="36">
+                <span>RPGM <strong>Workbench</strong></span>
+            </a>
+            <div class="showcase-header-links">
+                <a href="index.html#documentation">Portfolio</a>
+                <a class="portfolio-button secondary-button" href="https://ttrpg-manager-5d16f6f2d963.herokuapp.com/" target="_blank" rel="noopener noreferrer">Live application</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" class="portfolio-container showcase-main">
+        <div class="showcase-intro">
+            <h1>Project Documentation</h1>
+            <p>I used these artifacts to plan the project, trace its requirements to implementation, document the relational model and verify the completed MVP. Selected original spreadsheets are available for download; the proposal and development records are summarized here for public review.</p>
+            <nav class="showcase-jump" aria-label="Documentation sections">
+                <a href="#planning">Planning and proposal</a>
+                <a href="#requirements">Requirements and traceability</a>
+                <a href="#data-model">Technical design</a>
+                <a href="#verification">Development and testing</a>
+                <a href="user-guide.html">User Guide</a>
+                <a href="administrator-guide.html">Administrator Guide</a>
+            </nav>
+        </div>
+        <section class="showcase-group" id="planning" aria-labelledby="planning-heading">
+            <h2 id="planning-heading">Planning and proposal</h2>
+            <div class="architecture-grid">
+                <article class="feature-card">
+                    <h3>Project Proposal</h3>
+                    <p>I proposed a centralized, ruleset-independent repository for tabletop RPG content. The MVP enables users to organize Game Systems, Campaigns and Characters without providing virtual tabletop or automated combat functionality.</p>
+                    <p class="small-note">Public summary of the project proposal.</p>
+                    <a href="index.html#overview" class="text-link">View project overview</a>
+                </article>
+                <article class="feature-card">
+                    <h3>Sprint Backlog</h3>
+                    <p>The original MVP backlog records the functional user stories, their intended outcomes and initial estimates, organized by requirement ID.</p>
+                    <a class="text-link" href="documents/sprint-backlog.xls" download>Download original backlog (.xls)</a>
+                </article>
+            </div>
+        </section>
+        <section class="showcase-group" id="requirements" aria-labelledby="requirements-heading">
+            <h2 id="requirements-heading">Requirements and traceability</h2>
+            <p>All 24 original functional requirements are marked complete and tested in the final traceability workbook. The matrix links each requirement to design references, Java implementation components and test-case identifiers.</p>
+            <p><a class="portfolio-button secondary-button" href="documents/requirements-traceability-matrix.xlsx" download>Download Traceability Matrix (.xlsx)</a></p>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle">
+                    <caption class="text-light">Original functional requirements and recorded status.</caption>
+                    <thead><tr><th scope="col">Requirement</th><th scope="col">Feature</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">FR-01</th><td>Landing Page</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-02</th><td>Registration</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-03</th><td>Authentication</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-04</th><td>Dashboard</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-05</th><td>Game System Create</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-06</th><td>Game System Edit</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-07</th><td>Game System Delete/Disable</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-08</th><td>System Terminology</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-09</th><td>System Option Groups</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-10</th><td>System Option Values</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-11</th><td>Game System Listing</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-12</th><td>Campaign Create</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-13</th><td>Campaign Edit</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-14</th><td>Campaign Delete/Disable</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-15</th><td>Campaign Character Listing</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-16</th><td>Character Create</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-17</th><td>Character Edit</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-18</th><td>Character Delete</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-19</th><td>Character Listing</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-20</th><td>Character–Campaign Link</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-21</th><td>Character Campaign Validation</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-22</th><td>Search and Filter</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-23</th><td>Role-Based Access Control</td><td>Complete / Tested</td></tr>
+                        <tr><th scope="row">FR-24</th><td>Administrative Content Management</td><td>Complete / Tested</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="showcase-group" id="data-model" aria-labelledby="data-model-heading">
+            <h2 id="data-model-heading">Technical design</h2>
+            <div class="architecture-grid">
+                <article class="feature-card">
+                    <h3>Project Design</h3>
+                    <p>Architecture, deployment, relational model, workflow and UML design artifacts illustrate the planned solution and its evolution.</p>
+                    <a class="text-link" href="design.html">View Technical Design Diagrams</a>
+                </article>
+                <article class="feature-card">
+                    <h3>Data Dictionary — Revision 2.0</h3>
+                    <p>Sixteen database tables are documented, including data types, keys, nullability, business rules and relationships. The dictionary includes the Character–Campaign membership table.</p>
+                    <a class="text-link" href="documents/data-dictionary-rev-2.0.xlsx" download>Download Data Dictionary (.xlsx)</a>
+                </article>
+            </div>
+        </section>
+        <section class="showcase-group" id="verification" aria-labelledby="verification-heading">
+            <h2 id="verification-heading">Development and testing</h2>
+            <p>I implemented the application incrementally, testing the public shell and authentication first, followed by the three content modules, integration, search and administrative functionality. The following recorded results are from the final Module Test Cases workbook.</p>
+            <div class="testing-grid mb-4">
+                <article class="testing-card"><h3>Functional requirements</h3><p class="result-number">24 / 24</p><p>Marked complete and tested.</p></article>
+                <article class="testing-card"><h3>Manual tests</h3><p class="result-number">130 / 130</p><p>Developer-reported pass results.</p></article>
+                <article class="testing-card"><h3>Automated tests</h3><p class="result-number">13 / 13</p><p>Developer-reported pass results.</p></article>
+            </div>
+            <h3>Module test results</h3>
+            <p class="small-note">Expand each module to view the recorded test identifiers, titles and outcomes. This is a public extract, not the full test-case workbook: test inputs, internal notes and detailed execution evidence have been excluded. Results are developer-confirmed, not independently verified or instructor acceptance.</p>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Public App Shell - Landing Page</strong> — 6/6 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-01</th><td>Public Home Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-02</th><td>Home Page Content</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-03</th><td>Game Systems Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-04</th><td>Campaigns Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-05</th><td>Characters Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-06</th><td>Public Navigation</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Registration</strong> — 7/7 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-07</th><td>Registration Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-08</th><td>Successful User Registration</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-09</th><td>Duplicate Username Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-10</th><td>Duplicate Email Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-11</th><td>Password Confirmation Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-12</th><td>Registration Form Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-13</th><td>Unauthorized Administrator Role Selection</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Authentication</strong> — 6/6 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-14</th><td>Login Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-15</th><td>Successful Authentication</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-16</th><td>Invalid Credentials</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-17</th><td>Disabled Account Authentication</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-18</th><td>User Logout</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-19</th><td>Protected Route Access After Logout</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Core Game System Management</strong> — 18/18 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-20</th><td>Public Game System Listing</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-21</th><td>Public Game System Profile Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-22</th><td>Private Game System Unavailable to Guest</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-23</th><td>Game Designer Owned System Listing</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-24</th><td>Game System Create Form Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-25</th><td>Game System Create Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-26</th><td>Successful Game System Creation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-27</th><td>Unauthorized Create Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-28</th><td>Game System Edit Form Loads Existing Data</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-29</th><td>Game System Edit Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-30</th><td>Successful Game System Edit</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-31</th><td>Non-Owner Edit Restriction</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-32</th><td>Game System Delete Confirmation Cancel</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-33</th><td>Successful Game System Deletion</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-34</th><td>Non-Owner Delete Restriction</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-35</th><td>Private Game System Owner Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-36</th><td>Game Designer Management Route Restriction</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-37</th><td>Cross-Owner Management Enforcement</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>System Terminology</strong> — 10/10 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-38</th><td>Core Concepts Page Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-39</th><td>Create System Term</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-40</th><td>View and List System Terms</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-41</th><td>Edit System Term</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-42</th><td>Retire System Term</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-43</th><td>Required Field Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-44</th><td>Duplicate Term Key Validation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-45</th><td>Game System Ownership Enforcement</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-46</th><td>Unauthorized User Access</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-47</th><td>Game System Association and Data Persistence</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>System Option Groups</strong> — 8/8 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-V62-OG01</th><td>Create Top-Level Option Group</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG02</th><td>Create Nested Option Group</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG03</th><td>View Option Groups and Order</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG04</th><td>Edit Existing Option Group</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG05</th><td>Retire and Restore Option Group</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG06</th><td>Validate Group Ownership Restrictions</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG07</th><td>Validate Group Dependencies and Parent Selection</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OG08</th><td>Verify Option Group Persistence</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>System Option Values</strong> — 8/8 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-V62-OV01</th><td>Create Option Value</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV02</th><td>Create Child Option Value</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV03</th><td>View Option Values and Sort Order</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV04</th><td>Edit Option Value</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV05</th><td>Long-Form Option Description</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV06</th><td>Retire and Restore Option Value</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV07</th><td>Validate Unauthorized Option Value Update</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-OV08</th><td>Verify Value Hierarchy Persistence</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>System Stat Definitions</strong> — 9/9 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-V62-SD01</th><td>Access and List Stat Definitions</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD02</th><td>Create a Top-Level Stat Definition</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD03</th><td>Create a Child Stat Definition</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD04</th><td>Edit Stat Definition Metadata</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD05</th><td>Verify Order and Profile Presentation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD06</th><td>Validate Required Fields and Duplicate Names</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD07</th><td>Validate Parent Stat Relationships</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD08</th><td>Retire and Restore Stat Definition</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-SD09</th><td>Verify Authorization and Persistence</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Game System Images</strong> — 6/6 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-V62-GI01</th><td>Upload Game System Image</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-GI02</th><td>Replace Existing Game System Image</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-GI03</th><td>Verify Game System Image Persistence</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-GI04</th><td>Verify Public Image Visibility</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-GI05</th><td>Reject Unauthorized Game System Image Changes</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-GI06</th><td>Review Image Validation Feedback</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Campaign</strong> — 7/7 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-M4-C01</th><td>Create campaign with valid Game System</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C02</th><td>Submit campaign without selected Game System</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C03</th><td>Edit owned campaign</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C04</th><td>Soft-delete owned campaign</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C05</th><td>Restore campaign from Trash Bin</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C06</th><td>Attempt unauthorized campaign modification</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-C07</th><td>Attempt campaign management as Player</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Campaign Images</strong> — 6/6 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-V62-CI01</th><td>Upload Campaign Image</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-CI02</th><td>Replace Campaign Image</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-CI03</th><td>Verify Campaign Image Persistence</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-CI04</th><td>Verify Public Campaign Image</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-CI05</th><td>Reject Unauthorized Campaign Image Update</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-V62-CI06</th><td>Review Campaign Image Validation</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Character</strong> — 7/7 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-M4-H01</th><td>Create character using a valid Game System</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H02</th><td>Reject invalid character submission</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H03</th><td>Edit owned character</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H04</th><td>Soft-delete character</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H05</th><td>Restore character</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H06</th><td>Dashboard shows only own characters</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H07</th><td>Deny cross-owner Character edit</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Integration</strong> — 8/8 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-M4-C08</th><td>List characters assigned to campaign</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H08</th><td>Assign Character to same-system campaign</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-M4-H09</th><td>Reject different-system campaign assignment</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-INT01</th><td>Invitation and approval</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-INT02</th><td>Reject or withdraw pending membership</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-INT03</th><td>Deactivate approved membership</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-INT04</th><td>Single approved membership</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-INT05</th><td>Membership authorization</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Character Configuration</strong> — 5/5 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-CC01</th><td>Save character options</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CC02</th><td>Validate option ownership and system</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CC03</th><td>Save character stats</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CC04</th><td>Validate stat configuration</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CC05</th><td>Character image management</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Search and Filtering</strong> — 6/6 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-SF01</th><td>Global search</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-SF02</th><td>Gallery filtering and sorting</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-SF03</th><td>Boolean expressions</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-SF04</th><td>Field-specific criteria</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-SF05</th><td>Malformed and literal input</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-SF06</th><td>Visibility restrictions</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Account and Administration</strong> — 5/5 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-AA01</th><td>Account settings</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AA02</th><td>Permitted role selection</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AA03</th><td>Administrative privilege management</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AA04</th><td>Account status enforcement</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AA05</th><td>Authority refresh</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Content Moderation</strong> — 5/5 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-CM01</th><td>Report accessible content</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CM02</th><td>Administrator initiated case</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CM03</th><td>Review and flag</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CM04</th><td>Clear moderation case</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-CM05</th><td>Moderation authorization</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Game System Activation</strong> — 3/3 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-GA01</th><td>Activate and deactivate owned system</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-GA02</th><td>Reject unauthorized activation</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-GA03</th><td>Deleted record restriction</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <details class="architecture-panel mb-2">
+                <summary><strong>Automated Tests</strong> — 13/13 passed</summary>
+                <div class="table-responsive mt-3">
+                    <table class="table table-dark table-striped">
+                        <thead><tr><th scope="col">Test ID</th><th scope="col">Test title</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">TC-AT01</th><td>bindsSearchValuesAndEscapesWildcards</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT02</th><td>distinguishesExactAndPartialExclusions</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT03</th><td>respectsBooleanPrecedenceAndImplicitAnd</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT04</th><td>rejectsMalformedExpressions</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT05</th><td>treatsQuotedOperatorsAndSqlPunctuationAsData</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT06</th><td>supportsFieldSpecificExclusionsAndLiteralNavbarSearch</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT07</th><td>combinesFiltersWithEveryBooleanAlternative</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT08</th><td>combinesExcludedDynamicFiltersWithEveryAlternative</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT09</th><td>newSystemDefaultsActiveInFormButCanBeSavedInactive</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT10</th><td>ownerCanReactivateAndDeactivateWithoutChangingVisibility</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT11</th><td>deletedSystemCannotBeReactivatedThroughEdit</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT12</th><td>otherDesignerCannotReactivateSystem</td><td>Pass</td></tr>
+                            <tr><th scope="row">TC-AT13</th><td>contextLoads</td><td>Pass</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="portfolio-container footer-layout">
+            <span>Designed and developed by Daniel Louis · 2026</span>
+            <a href="index.html#home">Return to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>
